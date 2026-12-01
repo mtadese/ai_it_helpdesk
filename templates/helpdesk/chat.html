@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}AI Support Chat{% endblock %}
+{% block content %}<div class="row g-3">
+<aside class="col-lg-3"><div class="card h-100"><div class="card-body">
+<button id="new-chat" class="btn btn-primary w-100 mb-3">+ New conversation</button><h6 class="text-muted">RECENT CHATS</h6>
+<div id="conversation-list">{% for c in conversations %}<button class="conversation-link" data-id="{{ c.id }}">{{ c.title|truncatechars:34 }}</button>{% empty %}<p class="small text-muted">Your conversations will appear here.</p>{% endfor %}</div>
+</div></div></aside>
+<section class="col-lg-9"><div class="card chat-card">
+<div class="card-header bg-white"><strong>AI IT Support Assistant</strong><div class="small text-muted">Describe your IT issue and I'll guide you through it.</div></div>
+<div id="chat-messages" class="chat-messages"><div class="message assistant">Hello! I'm your AI IT Helpdesk Assistant. What IT issue can I help you solve today?</div></div>
+<div class="card-footer bg-white"><div class="d-flex gap-2"><textarea id="message-input" class="form-control" rows="2" placeholder="For example: My Windows laptop cannot connect to Wi-Fi..."></textarea><button id="send-button" class="btn btn-primary align-self-end">Send</button></div>
+<div class="d-flex justify-content-between align-items-center mt-2"><small class="text-muted">Do not share passwords, MFA codes or confidential information.</small><button id="escalate-button" class="btn btn-outline-secondary btn-sm">Request human support</button></div><div id="chat-error" class="text-danger small mt-2"></div></div>
+</div></section></div>
+<script>const CHAT_URLS={new:"{% url 'new_conversation' %}",sendBase:"/chat/",historyBase:"/chat/",escalateBase:"/chat/"};</script>
+<script src="{% static 'js/chat.js' %}"></script>{% endblock %}
