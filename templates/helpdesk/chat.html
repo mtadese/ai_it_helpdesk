@@ -11,5 +11,30 @@
 <div class="card-footer bg-white"><div class="d-flex gap-2"><textarea id="message-input" class="form-control" rows="2" placeholder="For example: My Windows laptop cannot connect to Wi-Fi..."></textarea><button id="send-button" class="btn btn-primary align-self-end">Send</button></div>
 <div class="d-flex justify-content-between align-items-center mt-2"><small class="text-muted">Do not share passwords, MFA codes or confidential information.</small><button id="escalate-button" class="btn btn-outline-secondary btn-sm">Request human support</button></div><div id="chat-error" class="text-danger small mt-2"></div></div>
 </div></section></div>
+
+
+{{ initial_conversation_id|json_script:"initial-conversation-id" }}
+<script>
+const CHAT_URLS = {
+    new: "{% url 'new_conversation' %}",
+    sendBase: "/chat/",
+    historyBase: "/chat/",
+    escalateBase: "/chat/"
+};
+
+// The conversation selected from the dashboard.
+// null means that no existing conversation was selected.
+//const INITIAL_CONVERSATION_ID = {{ initial_conversation_id|default:"null" }};
+
+const INITIAL_CONVERSATION_ID = JSON.parse(document.getElementById("initial-conversation-id").textContent);
+
+</script>
+
+<script src="{% static 'js/chat.js' %}"></script>
+
+<!--
 <script>const CHAT_URLS={new:"{% url 'new_conversation' %}",sendBase:"/chat/",historyBase:"/chat/",escalateBase:"/chat/"};</script>
-<script src="{% static 'js/chat.js' %}"></script>{% endblock %}
+<script src="{% static 'js/chat.js' %}"></script>
+-->
+
+{% endblock %}

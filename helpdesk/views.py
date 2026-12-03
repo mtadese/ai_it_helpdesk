@@ -6,10 +6,38 @@ from django.views.decorators.http import require_POST
 from .models import Conversation, Message, SupportTicket
 from .services.ollama_service import generate_reply, OllamaError
 
+
 @login_required
 def chat_page(request):
     conversations = Conversation.objects.filter(user=request.user)[:30]
     return render(request, "helpdesk/chat.html", {"conversations": conversations})
+
+
+#apply navigation link to conversations on Helpesk dashboard
+@login_required
+def conversation_detail(request, conversation_id):
+    # Retrieve the conversation belonging to the logged-in user
+    conversation = get_object_or_404(
+        Conversation,
+        id=conversation_id,
+        user=request.user
+    )
+
+    # Retrieve the user's recent conversations for the chat sidebar
+    conversations = Conversation.objects.filter(
+        user=request.user
+    )[:30]
+
+    return render(
+        request,
+        "helpdesk/chat.html",
+        {
+            "conversations": conversations,
+            "initial_conversation_id": conversation.id,
+        }
+    )
+
+
 
 @login_required
 @require_POST
