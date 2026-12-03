@@ -20,6 +20,7 @@ pip install -r requirements.txt
 # macOS/Linux: cp .env.example .env
 
 ollama pull llama3.1:8b
+ollama pull qwen2.5:3b
 # In another terminal, if Ollama is not already running:
 ollama serve
 
