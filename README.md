@@ -29,6 +29,8 @@ python manage.py migrate
 python manage.py createsuperuser
 python manage.py runserver
 ```
+## using Gunicorn to run the app
+gunicorn --bind 0.0.0.0:8000 config.wsgi
 
 Open http://127.0.0.1:8000/ and sign in with the superuser account.
 Admin: http://127.0.0.1:8000/admin/
